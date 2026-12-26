@@ -1039,7 +1039,10 @@ mflags(char *str)
 
 	if (S("no-sse"))
 		mflags1 |= MNO_SSE;
-	else if (S("cmodel=small") || S("cmodel=kernel"))
+	else if (S("cmodel=kernel")) {
+		mcmodel = MCSMALL;
+		gflag = 0;
+	} else if (S("cmodel=small"))
 		mcmodel = MCSMALL;
 	else if (S("cmodel=medium"))
 		mcmodel = MCMEDIUM;
