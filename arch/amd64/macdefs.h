@@ -302,6 +302,8 @@ P1ND *amd64_builtin_va_copy(const struct bitable *, P1ND *a);
 #define	MCLARGE		01000
 #define	MCALL		(MCSMALL|MCMEDIUM|MCLARGE)
 extern int mcmodel;
+#define	MNO_SSE		00001
+extern int mflags1;
 
 /* floating point definitions */
 #define USE_IEEEFP_32

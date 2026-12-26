@@ -44,6 +44,7 @@ static TWORD ftype;
 char *rbyte[], *rshort[], *rlong[];
 static int needframe;
 int mcmodel = MCSMALL;
+int mflags1;
 
 /*
  * Print out the prolog assembler.
@@ -1036,7 +1037,9 @@ mflags(char *str)
 {
 #define	S(x)	(strcmp(x, str) == 0)
 
-	if (S("cmodel=small"))
+	if (S("no-sse"))
+		mflags1 |= MNO_SSE;
+	else if (S("cmodel=small") || S("cmodel=kernel"))
 		mcmodel = MCSMALL;
 	else if (S("cmodel=medium"))
 		mcmodel = MCMEDIUM;

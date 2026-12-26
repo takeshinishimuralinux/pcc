@@ -376,11 +376,13 @@ bfcode(struct symtab **s, int cnt)
 		r = movtomem(r, -RSALONGOFF(i)-autooff, FPREG);
 		p = (p == NIL ? r : block(COMOP, p, r, INT, 0, 0));
 	}
-	for (i = nsse; i < 8; i++) {
-		r = block(REG, NIL, NIL, DOUBLE, 0, 0);
-		regno(r) = i + XMM0;
-		r = movtomem(r, -RSADBLOFF(i)-autooff, FPREG);
-		p = (p == NIL ? r : block(COMOP, p, r, INT, 0, 0));
+	if ((mflags1 & MNO_SSE) == 0) {
+		for (i = nsse; i < 8; i++) {
+			r = block(REG, NIL, NIL, DOUBLE, 0, 0);
+			regno(r) = i + XMM0;
+			r = movtomem(r, -RSADBLOFF(i)-autooff, FPREG);
+			p = (p == NIL ? r : block(COMOP, p, r, INT, 0, 0));
+		}
 	}
 	autooff += RSASZ;
 	rsaoff = autooff;
@@ -388,7 +390,8 @@ bfcode(struct symtab **s, int cnt)
 	thisgpr = ngpr;
 	thisrsp = nrsp;
 
-	ecomp(p);
+	if (p != NIL)
+		ecomp(p);
 }
 
 
