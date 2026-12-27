@@ -92,6 +92,7 @@
 /* Default char is signed */
 #undef	CHAR_UNSIGNED
 #define	BOOL_TYPE	UCHAR	/* what used to store _Bool */
+#define	PERMTYPE(x)	LONG	/* Registers saved are long in size */
 
 /*
  * Use large-enough types.
