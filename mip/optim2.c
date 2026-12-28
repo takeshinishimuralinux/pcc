@@ -590,6 +590,18 @@ dltcmp(NODE *p1, NODE *p2)
 {
 	if (p1->n_op != p2->n_op || p1->n_type != p2->n_type)
 		return 0;
+	if (callop(p1->n_op)) {
+		int s1sz = 0, s2sz = 0;
+		struct attr *ap;
+ 
+		/* check stack removal */
+		if ((ap = attr_find(p1->n_ap, ATTR_STKADJ)))
+			s1sz = ap->iarg(0);
+		if ((ap = attr_find(p2->n_ap, ATTR_STKADJ)))
+			s2sz = ap->iarg(0);
+		if (s1sz != s2sz)
+			return 0; /* different stack usage */
+	}
 
 	switch (p1->n_op) {
 	case NAME:
